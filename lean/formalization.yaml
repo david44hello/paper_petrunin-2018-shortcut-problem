@@ -127,8 +127,24 @@ review:
   reviewers:
   - Google Gemini
   notes: >-
-    Pending independent statement audit and cold verification receipts (cold build, PrintAxioms,
-    kernel replay, and sandboxed lake comparator).
+    Independent statement audit against the frozen v1.00 manuscript passed. Independent cold
+    verification on Lean 4.35.0 (commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc) passed on commit
+    18a56b90ade0f81d6b810db743cc91edfadc84f4 (tree f8aedd7a1caa92a61ee5d8b699a57bf513cee9f1; all
+    Lean sources, comparator files, and build inputs carry over byte-identically): clean
+    scripts/check.sh (2,830 build jobs, 0 warnings across all 99 modules under Shortcut/, root
+    Shortcut.lean, and RegistrySolution.lean = 101 zero-sorry proof modules total, 9 distinct
+    mapped declarations across 6 mapped rows and 5 unmapped, AUDIT.md match, clean tree);
+    PrintAxioms.lean (2/2 Comparator targets) and full-library axiom scan (417/417 public theorems)
+    strictly on [propext, Classical.choice, Quot.sound]; whole-library scripts/kernel_replay.sh
+    (99 olean modules under Shortcut/ plus declaration-free root parent Shortcut.lean = 100
+    inventoried replayed by leanchecker; leanexport 2,298/2,298 safe names, 44,626 records,
+    316,475,067 bytes, SHA-256 e4c513d73a6edb4944a2f1ef87d9f9dd147016b0e7e79ab7d600a414e0f7afb9)
+    accepted by all 6 export checkers (leanchecker, leanchecker-paranoid, lean4lean 44,623 decls,
+    bundled nanoda 46,641 decls, con-leche --verified 44,626 decls, con-ron --verified 44,626
+    decls) plus standalone nanoda 0.4.32 (46,641 declarations, 0 errors); and sandboxed lake
+    comparator passed in standard, external nanoda 0.4.32, and paranoid (6-kernel) modes, with a
+    mutated-definition negative control (time interval Icc 0 1 -> Icc 0 2) rejected cleanly
+    (exit 1).
 alignment:
   namespace: Shortcut
   statements:
