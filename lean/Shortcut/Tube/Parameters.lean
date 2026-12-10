@@ -34,16 +34,22 @@ theorem zoom_pos (g : Regime) (k : ℕ) : 0 < zoom g k := by
   cases g <;> simp [zoom]
 
 theorem width_pos (g : Regime) (k : ℕ) : 0 < width g k :=
-  Nat.mul_pos (by decide) (zoom_pos ..)
+  Nat.mul_pos (Nat.succ_pos _) (zoom_pos ..)
 
 theorem packing_capacity (g : Regime) (k : ℕ) :
     2 * multiplicity g k + 1 ≤ width g k * width g k := by
-  cases g with
-  | fixed => norm_num [multiplicity, width, zoom]
-  | varying =>
-    simp only [multiplicity, width, zoom]
-    have h : 1 ≤ 2^(k+1) := Nat.one_le_two_pow
-    nlinarith [Nat.mul_le_mul_left (2^(k+1)) h]
+  have hcast : ((2 * multiplicity g k + 1 : ℕ) : ℝ) ≤ ((width g k * width g k : ℕ) : ℝ) := by
+    cases g with
+    | fixed =>
+      simp only [multiplicity, width, zoom]
+      push_cast
+      norm_num
+    | varying =>
+      simp only [multiplicity, width, zoom]
+      push_cast
+      have h : (1 : ℝ) ≤ (2 : ℝ) ^ (k + 1) := one_le_pow₀ (by norm_num)
+      nlinarith [mul_le_mul_of_nonneg_left h (by positivity : (0 : ℝ) ≤ (2 : ℝ) ^ (k + 1))]
+  exact_mod_cast hcast
 
 theorem radius_pos (g : Regime) (k : ℕ) : 0 < radius g k := by
   induction k with
