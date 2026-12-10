@@ -1,0 +1,10 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "theorem_names": [
+    "Shortcut.euclidean_shortcut_counterexample",
+    "Shortcut.critical_dimension_shortcut_counterexample"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}
