@@ -14,7 +14,7 @@
   colorlinks=true,
   linkcolor=black,
   citecolor=black,
-  urlcolor=linkblue
+  urlcolor=blue
 }
 
 \newtheorem{maintheorem}{Theorem}
@@ -42,22 +42,29 @@
 \newcommand{\conv}{\operatorname{conv}}
 \newcommand{\Int}{\operatorname{int}}
 
-\title{\bfseries Petrunin's (2018) Shortcut Problem Has a Negative Answer in Three and Higher Dimensions}
+\title{\bfseries Petrunin's (2018) Shortcut Problem Has a Negative Answer in Three and Higher Dimensions, and the Critical Hausdorff Dimension Is 2}
 \author{Dave Goel}
-\date{First version: December 7, 2026. This version (1.00): December 7, 2026.}
+\date{\href{https://doi.org/10.5281/zenodo.24936206}{December 7, 2026}\textsuperscript{1} \textperiodcentered{} \href{https://mathpreprints.org/TXARA.SCTXG}{mathpreprints.org/TXARA.SCTXG}}
 
+\usepackage{xurl}
 \begin{document}
 \maketitle
+\thispagestyle{empty}
 
 \begin{abstract}
 We resolve Anton Petrunin's connected-set shortcut problem in the negative. For every Euclidean dimension $n \ge 3$, we give an explicit, elementary construction of a compact connected subset $K \subset [0, 1]^3 \subset \R^n$ with two points $p, q \in K$ such that every continuous curve joining $p$ to $q$ in $\R^n$ spends at least a fixed positive length outside $K$.
 
-By varying the stage-by-stage contraction ratios, $K$ achieves exact Hausdorff and box-counting dimension $\dim_H(K) = \underline{\dim}_B(K) = \overline{\dim}_B(K) = 2$, sharply matching a universal metric-space threshold proved here: every continuum with $\HH^2(K) = 0$ admits arbitrarily short shortcuts. Because $K$ is topologically a $1$-dimensional chainable continuum, it embeds topologically into the plane (where Taras Banakh's planar theorem guarantees shortcuts), showing that even among Euclidean continua the shortcut property is strictly a metric and bi-Lipschitz invariant rather than a topological invariant, and ruling out any bi-Lipschitz embedding of $K$ into $\R^2$. We also establish positive shortcut criteria for countably $2$-rectifiable continua in $\R^n$, for continua admitting light maps $f : K \to \R$ whose $\HH^1$-null fibers occur over a dense set of values, and for $\ell^1$-weighted inverse limits of intervals in $\ell^2$. Finally, we prove ambient independence, a dual $1$-Lipschitz characterization, and monotone quotient structure for the shortcut pseudometric, and give an elementary planar continuum separating Banakh's single-step subcontinuum-chain condition from Petrunin's shortcut property in all $n \ge 2$.
+By varying the stage-by-stage contraction ratios, $K$ achieves exact Hausdorff and box-counting dimension $\dim_H(K) = \underline{\dim}_B(K) = \overline{\dim}_B(K) = 2$, sharply matching a universal metric-space threshold proved here: every continuum with $\HH^2(K) = 0$ admits arbitrarily short shortcuts. Because $K$ is topologically a $1$-dimensional chainable continuum, it embeds topologically into the plane (where Taras Banakh's planar theorem guarantees shortcuts), showing that even among Euclidean continua the shortcut property is strictly a metric and bi-Lipschitz invariant rather than a topological invariant, and ruling out any bi-Lipschitz embedding of $K$ into $\R^2$. We also establish positive shortcut criteria for countably $2$-rectifiable continua in $\R^n$, for continua admitting light maps $f : K \to \R$ whose $\HH^1$-null fibers occur over a dense set of values, and for $\ell^1$-weighted inverse limits of intervals in $\ell^2$. Finally, we prove ambient independence, a dual $1$-Lipschitz characterization, and monotone quotient structure for the shortcut pseudometric, and give an elementary planar continuum separating Banakh's single-step subcontinuum-chain condition from Petrunin's shortcut property in all $n \ge 2$.\hspace{0.2em}\footnotemark[2]
 \end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://github.com/david44hello/paper_petrunin-2018-shortcut-problem/tree/main/timestamps}{timestamp proofs} on GitHub):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-07, 13:24 UTC} --- v1.00: \href{https://doi.org/10.5281/zenodo.24936206}{doi:10.5281/zenodo.24936206} (latest \href{https://doi.org/10.5281/zenodo.24936205}{24936205}) $\cdot$ \href{https://github.com/david44hello/paper_petrunin-2018-shortcut-problem/tree/v1.00}{GitHub v1.00} $\cdot$ \href{https://hexagonmath.org/2612.00689}{Hexagon 2612.00689}
+\item \textbf{2026-12-23, 14:10 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25567861}{doi:10.5281/zenodo.25567861} $\cdot$ \href{https://github.com/david44hello/paper_petrunin-2018-shortcut-problem/tree/v2}{GitHub v2}
+\end{itemize}}
+\footnotetext[2]{Lean~4 source: \url{https://github.com/david44hello/paper_petrunin-2018-shortcut-problem/tree/v2.01/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32; registered on Palomar at \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-12-000028&version=1} ). All 2 checked statements (Theorem~1, and~Corollary~1.1 except for its last sentence, the critical dimension for all continua) are proved unconditionally using only Lean's three standard axioms. Theorems~2 and~3, Corollary~1.2, and~Proposition~7.1 are not formalized as stated.}
+\setcounter{footnote}{2}
 
 \section{Introduction and Main Results}
-
-A classic surprise of point-set topology is that a compact connected subset $K \subset \R^n$ (a \emph{continuum}) need not be path-connected---indeed, hereditarily indecomposable continua such as the pseudo-arc contain no nontrivial continuous curves at all. In August 2018 on MathOverflow \cite{Petrunin2018MO}, Anton Petrunin asked (initially for the plane, and immediately extended to $\R^n$ in the discussion and subsequent publications) whether any two points $p, q \in K$ can always be joined by a continuous curve $\gamma : [0, 1] \to \R^n$ whose total length spent \emph{outside} $K$ is arbitrarily small---equivalently, denoting the infimal outside length over all continuous curves from $p$ to $q$ by $d_K(p, q)$, whether $d_K \equiv 0$ holds for every continuum $K \subset \R^n$. The question arose in Petrunin's work with Stephan Stadler on metric-minimizing surfaces \cite[\S 9]{PetruninStadler2019}, when collapsing an arc-free continuum inside a disk. Petrunin subsequently highlighted the higher-dimensional Euclidean problem in his 2022 puzzle monograph \emph{PIGTIKAL} \cite{Petrunin2022PIGTIKAL} and featured it again as Section~1.6 (\emph{Shortcut in a connected set}) of his 2026 \emph{Arnold Mathematical Journal} open-problem gallery \cite{Petrunin2026}.
 
 \begin{figure}[p]
 \centering
@@ -65,6 +72,8 @@ A classic surprise of point-set topology is that a compact connected subset $K \
 \caption{Dimensional and measure-theoretic landscape of Petrunin's shortcut problem before (left) and after (right) this paper. Pale regions record prior results (Banakh's $n = 2$ planar theorem and Petrunin's non-Euclidean metric counterexample); striped and dark regions record the new universal results proved here, completely resolving every Euclidean dimension $n \ge 3$ across the sharp critical threshold $\dim_H(K) = 2$ and leaving only the finite-$\HH^2$ non-$2$-rectifiable borderline. Additional structured positive subclasses (Theorem~\ref{thm:positive}(b)--(d)) are summarized in Table~\ref{tab:before-after}.}
 \label{fig:before-after}
 \end{figure}
+
+A classic surprise of point-set topology is that a compact connected subset $K \subset \R^n$ (a \emph{continuum}) need not be path-connected---indeed, hereditarily indecomposable continua such as the pseudo-arc contain no nontrivial continuous curves at all. In August 2018 on MathOverflow \cite{Petrunin2018MO}, Anton Petrunin asked (initially for the plane, and immediately extended to $\R^n$ in the discussion and subsequent publications) whether any two points $p, q \in K$ can always be joined by a continuous curve $\gamma : [0, 1] \to \R^n$ whose total length spent \emph{outside} $K$ is arbitrarily small---equivalently, denoting the infimal outside length over all continuous curves from $p$ to $q$ by $d_K(p, q)$, whether $d_K \equiv 0$ holds for every continuum $K \subset \R^n$. The question arose in Petrunin's work with Stephan Stadler on metric-minimizing surfaces \cite[\S 9]{PetruninStadler2019}, when collapsing an arc-free continuum inside a disk. Petrunin subsequently highlighted the higher-dimensional Euclidean problem in his 2022 puzzle monograph \emph{PIGTIKAL} \cite{Petrunin2022PIGTIKAL} and featured it again as Section~1.6 (\emph{Shortcut in a connected set}) of his 2026 \emph{Arnold Mathematical Journal} open-problem gallery \cite{Petrunin2026}.
 
 We answer Petrunin's Euclidean problem in the negative for every dimension $n \ge 3$. Our main construction produces an explicit nested intersection of closed $C^{1,1}$ tubular neighborhoods $K = \bigcap_{k=0}^\infty T_k \subset [0, 1]^3 \subset \R^n$ with endpoints $p, q \in K$ for which every continuous curve joining $p$ to $q$ spends length at least $5 \cdot 10^{-9}$ outside $K$ (Theorem~\ref{thm:main-disproof}). Varying the contraction ratios yields a counterexample of exact Hausdorff and box-counting dimension $2$ (Corollary~\ref{cor:critical-dim}), matching our universal metric-space threshold $\HH^2(K) = 0 \implies d_K \equiv 0$ (Theorem~\ref{thm:positive}(a)). Because $K$ is a $1$-dimensional chainable continuum, Bing's planar embedding theorem places a homeomorphic copy of $K$ in $\R^2$, establishing topological non-invariance among Euclidean continua and ruling out any bi-Lipschitz embedding of $K$ into $\R^2$ (Corollary~\ref{cor:chainable}). We also establish three positive criteria in higher dimensions and Hilbert space (Theorem~\ref{thm:positive}(b)--(d)), together with ambient independence, $K$-flat $1$-Lipschitz duality, and monotone quotient structure for $d_K$ (Theorem~\ref{thm:structure}(a)--(c)). Finally, an elementary fat-Cantor oscillating continuum $A \subset [0, 1]^2$ (and its lifted graph $K^* \subset [0, 1]^3$) proves that Banakh's single-step subcontinuum-chain property ($b_K \equiv 0$) is strictly stronger than Petrunin's shortcut property ($d_K \equiv 0$) in every Euclidean dimension $n \ge 2$ (Theorem~\ref{thm:structure}(d)).
 
@@ -668,7 +677,7 @@ Does every compact connected subset $K \subset \R^3$ with $0 < \HH^2(K) < \infty
 \end{question}
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author takes full responsibility for the paper.
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
 
 \begin{thebibliography}{14}
 
